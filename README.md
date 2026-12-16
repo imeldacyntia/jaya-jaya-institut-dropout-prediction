@@ -64,7 +64,7 @@ streamlit run app.py
 Setelah perintah dijalankan, aplikasi akan otomatis terbuka di *browser* pada alamat `http://localhost:8501`.
 
 ### Akses Prototype Online (Streamlit Community Cloud)
-- **Link Aplikasi Streamlit:** `[MASUKKAN_LINK_STREAMLIT_CLOUD_ANDA_DI_SINI]`
+- **Link Aplikasi Streamlit:** [Jaya Jaya Institut — Early Dropout Detection App](https://jaya-jaya-institut-dropout-prediction-4uzakduri8etri5c8re2qy.streamlit.app/)
 
 ## Conclusion
 

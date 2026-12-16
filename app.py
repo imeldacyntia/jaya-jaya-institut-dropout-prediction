@@ -93,7 +93,39 @@ DATA_PATH = BASE_DIR / "data" / "data.csv"
 
 @st.cache_resource
 def load_model():
-    return joblib.load(MODEL_PATH)
+    try:
+        return joblib.load(MODEL_PATH)
+    except Exception:
+        # Fallback: rebuild identical tuned pipeline if sklearn/python version differs on cloud
+        from sklearn.compose import ColumnTransformer
+        from sklearn.linear_model import LogisticRegression
+        from sklearn.pipeline import Pipeline
+        from sklearn.preprocessing import OneHotEncoder, StandardScaler
+
+        meta = load_metadata()
+        features = meta["selected_features"]
+        cat_cols = ["Course"]
+        num_cols = [c for c in features if c not in cat_cols]
+
+        df_raw = pd.read_csv(DATA_PATH, sep=";")
+        df_res = df_raw[df_raw["Status"] != "Enrolled"].copy()
+        y_res = (df_res["Status"] == "Dropout").astype(int)
+        X_res = df_res[features]
+
+        prep = ColumnTransformer(
+            [
+                ("num", StandardScaler(), num_cols),
+                ("cat", OneHotEncoder(handle_unknown="ignore", sparse_output=False), cat_cols),
+            ]
+        )
+        pipe = Pipeline(
+            [
+                ("preprocessor", prep),
+                ("classifier", LogisticRegression(C=0.5, class_weight="balanced", max_iter=2000, random_state=42)),
+            ]
+        )
+        pipe.fit(X_res, y_res)
+        return pipe
 
 
 @st.cache_data
