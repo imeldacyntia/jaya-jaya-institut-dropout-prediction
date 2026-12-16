@@ -1,0 +1,55 @@
+{
+  "model_name": "Logistic Regression (Tuned)",
+  "selected_features": [
+    "Course",
+    "Gender",
+    "Age_at_enrollment",
+    "Admission_grade",
+    "Previous_qualification_grade",
+    "Tuition_fees_up_to_date",
+    "Scholarship_holder",
+    "Debtor",
+    "Curricular_units_1st_sem_enrolled",
+    "Curricular_units_1st_sem_evaluations",
+    "Curricular_units_1st_sem_approved",
+    "Curricular_units_1st_sem_grade",
+    "Curricular_units_2nd_sem_enrolled",
+    "Curricular_units_2nd_sem_evaluations",
+    "Curricular_units_2nd_sem_approved",
+    "Curricular_units_2nd_sem_grade"
+  ],
+  "course_map": {
+    "33": "Biofuel Production Tech",
+    "171": "Animation & Multimedia Design",
+    "8014": "Social Service (Evening)",
+    "9003": "Agronomy",
+    "9070": "Communication Design",
+    "9085": "Veterinary Nursing",
+    "9119": "Informatics Engineering",
+    "9130": "Equinculture",
+    "9147": "Management",
+    "9238": "Social Service",
+    "9254": "Tourism",
+    "9500": "Nursing",
+    "9556": "Oral Hygiene",
+    "9670": "Advertising & Marketing Mgmt",
+    "9773": "Journalism & Communication",
+    "9853": "Basic Education",
+    "9991": "Management (Evening)"
+  },
+  "test_metrics": {
+    "accuracy": 0.9201,
+    "precision": 0.8693,
+    "recall": 0.9366,
+    "f1_score": 0.9017,
+    "roc_auc": 0.9761
+  },
+  "dataset_summary": {
+    "total_students": 4424,
+    "dropout_count": 1421,
+    "graduate_count": 2209,
+    "enrolled_count": 794,
+    "enrolled_high_risk_count": 312,
+    "enrolled_medium_risk_count": 220
+  }
+}
