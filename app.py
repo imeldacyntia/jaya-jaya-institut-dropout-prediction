@@ -12,7 +12,6 @@ import streamlit as st
 # ==============================================================================
 st.set_page_config(
     page_title="Jaya Jaya Institut — Early Dropout Detection",
-    page_icon="🎓",
     layout="wide",
     initial_sidebar_state="expanded",
 )
@@ -153,10 +152,10 @@ SUMMARY = metadata["dataset_summary"]
 
 def get_risk_tier(prob: float):
     if prob >= 0.70:
-        return "Risiko Tinggi", "risk-high", "🔴", "#D9534F"
+        return "Risiko Tinggi", "risk-high", "#D9534F"
     if prob >= 0.40:
-        return "Risiko Sedang", "risk-medium", "🟠", "#D97706"
-    return "Risiko Rendah", "risk-low", "🟢", "#2A9D8F"
+        return "Risiko Sedang", "risk-medium", "#D97706"
+    return "Risiko Rendah", "risk-low", "#2A9D8F"
 
 
 def build_recommendations(row: dict, prob: float) -> list[str]:
@@ -265,28 +264,28 @@ def apply_preset(name: str):
 # SIDEBAR
 # ==============================================================================
 with st.sidebar:
-    st.markdown("### 🎓 Jaya Jaya Institut")
+    st.markdown("### Jaya Jaya Institut")
     st.caption("Prototype Sistem Deteksi Dini Risiko Dropout Mahasiswa")
     st.divider()
 
-    st.markdown("#### ⚡ Contoh Profil Cepat")
+    st.markdown("#### Contoh Profil Cepat")
     st.caption("Klik untuk mengisi formulir prediksi secara otomatis:")
     c_p1, c_p2, c_p3 = st.columns(3)
     with c_p1:
-        if st.button("🔴 Tinggi", use_container_width=True):
+        if st.button("Tinggi", use_container_width=True):
             apply_preset("Tinggi")
             st.rerun()
     with c_p2:
-        if st.button("🟠 Sedang", use_container_width=True):
+        if st.button("Sedang", use_container_width=True):
             apply_preset("Sedang")
             st.rerun()
     with c_p3:
-        if st.button("🟢 Rendah", use_container_width=True):
+        if st.button("Rendah", use_container_width=True):
             apply_preset("Rendah")
             st.rerun()
 
     st.divider()
-    st.markdown("#### 📊 Performa Model")
+    st.markdown("#### Performa Model")
     st.markdown(f"**Algoritma:** `{metadata['model_name']}`")
     col_m1, col_m2 = st.columns(2)
     col_m1.metric("Accuracy", f"{METRICS['accuracy']*100:.1f}%")
@@ -304,7 +303,7 @@ with st.sidebar:
 st.markdown(
     """
     <div class="main-header">
-        <h1>🎓 Sistem Deteksi Dini Risiko Dropout Mahasiswa</h1>
+        <h1>Sistem Deteksi Dini Risiko Dropout Mahasiswa</h1>
         <p>Jaya Jaya Institut — Membantu penasihat akademik mengidentifikasi mahasiswa berisiko dropout lebih awal agar dapat segera diberikan bimbingan khusus.</p>
     </div>
     """,
@@ -315,7 +314,7 @@ st.markdown(
 # MAIN TABS
 # ==============================================================================
 tab1, tab2, tab3 = st.tabs(
-    ["🔍 Prediksi Individu", "📂 Prediksi Batch (CSV)", "📈 Ringkasan & Insight Model"]
+    ["Prediksi Individu", "Prediksi Batch (CSV)", "Ringkasan & Insight Model"]
 )
 
 # ------------------------------------------------------------------------------
@@ -328,7 +327,7 @@ with tab1:
         col_left, col_mid, col_right = st.columns([1.05, 1.0, 1.15], gap="large")
 
         with col_left:
-            st.markdown("#### 👤 Profil & Pendaftaran")
+            st.markdown("#### Profil & Pendaftaran")
             course_options = sorted(COURSE_NAME_TO_CODE.keys())
             course_name = st.selectbox(
                 "Program Studi",
@@ -363,7 +362,7 @@ with tab1:
             )
 
         with col_mid:
-            st.markdown("#### 💳 Kondisi Finansial")
+            st.markdown("#### Kondisi Finansial")
             tuition_label = st.selectbox(
                 "Status Pembayaran SPP",
                 options=["Lancar (Up to Date)", "Menunggak (Overdue)"],
@@ -380,7 +379,7 @@ with tab1:
                 index=0 if pv["debtor"] == 0 else 1,
             )
 
-            st.markdown("#### 📘 Akademik Semester 1")
+            st.markdown("#### Akademik Semester 1")
             c1a, c1b = st.columns(2)
             sem1_enr = c1a.number_input("MK Diambil (Sem 1)", 0, 26, int(pv["sem1_enr"]))
             sem1_eval = c1b.number_input("Evaluasi (Sem 1)", 0, 45, int(pv["sem1_eval"]))
@@ -389,7 +388,7 @@ with tab1:
             sem1_grade = c1d.number_input("Nilai Rata2 (0–20)", 0.0, 20.0, float(pv["sem1_grade"]), step=0.1)
 
         with col_right:
-            st.markdown("#### 📗 Akademik Semester 2")
+            st.markdown("#### Akademik Semester 2")
             c2a, c2b = st.columns(2)
             sem2_enr = c2a.number_input("MK Diambil (Sem 2)", 0, 26, int(pv["sem2_enr"]))
             sem2_eval = c2b.number_input("Evaluasi (Sem 2)", 0, 45, int(pv["sem2_eval"]))
@@ -398,12 +397,12 @@ with tab1:
             sem2_grade = c2d.number_input("Nilai Rata2 Sem 2 (0–20)", 0.0, 20.0, float(pv["sem2_grade"]), step=0.1)
 
             st.info(
-                "💡 **Tips Penggunaan:** Masukkan data akademik semester 1 & 2 serta status SPP mahasiswa, "
+                "**Tips Penggunaan:** Masukkan data akademik semester 1 & 2 serta status SPP mahasiswa, "
                 "lalu klik tombol **Prediksi Risiko Dropout** di bawah ini."
             )
 
         submitted = st.form_submit_button(
-            "🚀 Prediksi Risiko Dropout",
+            "Prediksi Risiko Dropout",
             type="primary",
             use_container_width=True,
         )
@@ -430,10 +429,10 @@ with tab1:
     input_df = pd.DataFrame([input_row])[SELECTED_FEATURES]
     dropout_prob = float(model.predict_proba(input_df)[0, 1])
     graduate_prob = 1.0 - dropout_prob
-    risk_label, css_class, icon, bar_color = get_risk_tier(dropout_prob)
+    risk_label, css_class, bar_color = get_risk_tier(dropout_prob)
 
     st.markdown("---")
-    st.subheader("📋 Hasil Analisis Risiko Dropout")
+    st.subheader("Hasil Analisis Risiko Dropout")
 
     res_col1, res_col2 = st.columns([1.25, 1.0], gap="large")
 
@@ -441,7 +440,7 @@ with tab1:
         st.markdown(
             f"""
             <div class="risk-card {css_class}">
-                <h3 style="margin:0 0 0.4rem 0;">{icon} Kategori: {risk_label}</h3>
+                <h3 style="margin:0 0 0.4rem 0;">Kategori: {risk_label}</h3>
                 <p style="margin:0; font-size:1.05rem;">
                     Probabilitas <b>Dropout</b>: <b>{dropout_prob*100:.1f}%</b> &nbsp;|&nbsp;
                     Probabilitas <b>Lulus (Graduate)</b>: <b>{graduate_prob*100:.1f}%</b>
@@ -452,12 +451,12 @@ with tab1:
         )
         st.progress(min(max(dropout_prob, 0.0), 1.0), text=f"Skor Risiko Dropout: {dropout_prob*100:.1f}%")
 
-        st.markdown("#### 🎯 Rekomendasi Tindakan Bimbingan")
+        st.markdown("#### Rekomendasi Tindakan Bimbingan")
         for rec in build_recommendations(input_row, dropout_prob):
             st.markdown(f"- {rec}")
 
     with res_col2:
-        st.markdown("#### ⚖️ Perbandingan Profil vs Rata-rata Lulusan")
+        st.markdown("#### Perbandingan Profil vs Rata-rata Lulusan")
         comp_df = pd.DataFrame(
             {
                 "Indikator": [
@@ -535,9 +534,9 @@ with tab2:
 
             k1, k2, k3, k4 = st.columns(4)
             k1.metric("Total Mahasiswa Dinilai", f"{n_total:,}")
-            k2.metric("🔴 Risiko Tinggi (≥70%)", f"{n_high:,}", f"{n_high/n_total*100:.1f}%", delta_color="inverse")
-            k3.metric("🟠 Risiko Sedang (40–69%)", f"{n_med:,}", f"{n_med/n_total*100:.1f}%", delta_color="off")
-            k4.metric("🟢 Risiko Rendah (<40%)", f"{n_low:,}", f"{n_low/n_total*100:.1f}%")
+            k2.metric("Risiko Tinggi (>=70%)", f"{n_high:,}", f"{n_high/n_total*100:.1f}%", delta_color="inverse")
+            k3.metric("Risiko Sedang (40-69%)", f"{n_med:,}", f"{n_med/n_total*100:.1f}%", delta_color="off")
+            k4.metric("Risiko Rendah (<40%)", f"{n_low:,}", f"{n_low/n_total*100:.1f}%")
 
             f_col1, f_col2 = st.columns(2)
             with f_col1:
@@ -573,7 +572,7 @@ with tab2:
 
             csv_bytes = filtered.to_csv(index=False).encode("utf-8")
             st.download_button(
-                label="⬇️ Unduh Hasil Prediksi Prioritas (CSV)",
+                label="Unduh Hasil Prediksi Prioritas (CSV)",
                 data=csv_bytes,
                 file_name="hasil_prediksi_risiko_dropout.csv",
                 mime="text/csv",
@@ -584,7 +583,7 @@ with tab2:
 # TAB 3: RINGKASAN & INSIGHT MODEL
 # ------------------------------------------------------------------------------
 with tab3:
-    st.subheader("📊 Ringkasan Data & Performa Model")
+    st.subheader("Ringkasan Data & Performa Model")
     m1, m2, m3, m4 = st.columns(4)
     m1.markdown(
         f'<div class="metric-pill"><div class="label">Total Data Historis</div><div class="val">{SUMMARY["total_students"]:,}</div></div>',
@@ -606,7 +605,7 @@ with tab3:
     st.markdown("<br>", unsafe_allow_html=True)
     col_i1, col_i2 = st.columns(2, gap="large")
     with col_i1:
-        st.markdown("#### 🔑 Temuan Kunci Faktor Dropout")
+        st.markdown("#### Temuan Kunci Faktor Dropout")
         st.markdown(
             """
             1. **Kelancaran SPP sangat menentukan:** 86,6% mahasiswa yang menunggak SPP berakhir *dropout* (vs 24,7% jika lancar).
@@ -616,12 +615,12 @@ with tab3:
             """
         )
     with col_i2:
-        st.markdown("#### 🚨 Prioritas Mahasiswa Aktif (`Enrolled`)")
+        st.markdown("#### Prioritas Mahasiswa Aktif (`Enrolled`)")
         st.markdown(
             f"""
             Dari **{SUMMARY['enrolled_count']} mahasiswa aktif (`Enrolled`)** saat ini, model mengidentifikasi:
-            - 🔴 **{SUMMARY['enrolled_high_risk_count']} mahasiswa ({SUMMARY['enrolled_high_risk_count']/SUMMARY['enrolled_count']*100:.1f}%)** berada pada **Risiko Tinggi (≥70%)** — prioritas utama bimbingan khusus & konseling finansial.
-            - 🟠 **{SUMMARY['enrolled_medium_risk_count']} mahasiswa ({SUMMARY['enrolled_medium_risk_count']/SUMMARY['enrolled_count']*100:.1f}%)** berada pada **Risiko Sedang (40–69%)** — perlu pemantauan akademik berkala.
-            - 🟢 **{SUMMARY['enrolled_count'] - SUMMARY['enrolled_high_risk_count'] - SUMMARY['enrolled_medium_risk_count']} mahasiswa** berada pada **Risiko Rendah (<40%)**.
+            - **Risiko Tinggi (>=70%):** {SUMMARY['enrolled_high_risk_count']} mahasiswa ({SUMMARY['enrolled_high_risk_count']/SUMMARY['enrolled_count']*100:.1f}%) — prioritas utama bimbingan khusus & konseling finansial.
+            - **Risiko Sedang (40–69%):** {SUMMARY['enrolled_medium_risk_count']} mahasiswa ({SUMMARY['enrolled_medium_risk_count']/SUMMARY['enrolled_count']*100:.1f}%) — perlu pemantauan akademik berkala.
+            - **Risiko Rendah (<40%):** {SUMMARY['enrolled_count'] - SUMMARY['enrolled_high_risk_count'] - SUMMARY['enrolled_medium_risk_count']} mahasiswa — pemantauan standar.
             """
         )
