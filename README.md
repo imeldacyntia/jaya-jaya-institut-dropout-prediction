@@ -66,10 +66,10 @@ pip install -r requirements.txt
 
 *Business dashboard* dibangun menggunakan **Google Looker Studio** dengan sumber data bersih `data/students_dashboard_data.csv` (hasil *preprocessing* dan *risk scoring* dari `notebook.ipynb`). Dashboard ini dilengkapi 3 filter interaktif (`Course_Name`, `Tuition_Status`, `Scholarship_Status`) serta beberapa visualisasi utama:
 
-1. **KPI Scorecards:** Total Mahasiswa (`4.424`), Total Dropout (`1.421`), Dropout Rate (`32,12%`), dan Rata-rata Nilai Semester 2 (`11`).
+1. **KPI Scorecards:** Total Mahasiswa (`4.424`), Total Dropout (`1.421`), Dropout Rate (`32,12%`), dan Rata-rata MK Lulus Semester 2 (`4,44`).
 2. **Distribusi Status & Faktor Finansial:** Diagram donat proporsi status mahasiswa (`Graduate` 49,9%, `Dropout` 32,1%, `Enrolled` 17,9%) serta dua diagram kolom bertumpuk 100% yang membandingkan status mahasiswa berdasarkan kelancaran pembayaran SPP (`Tuition_Status`: *Overdue* 86,6% *dropout* vs *Up to Date* 24,7%) dan status beasiswa (`Scholarship_Status`: *Scholarship Holder* 12,2% *dropout* vs *Non-Scholarship* 38,7%).
 3. **Dropout Rate per Program Studi:** Diagram batang horizontal yang mengurutkan seluruh program studi dari tingkat *dropout* tertinggi (*Biofuel Production Tech* 66,67%, *Equinculture* 55,32%, *Informatics Engineering* 54,12%, *Management Evening* 50,75%) hingga terendah (*Nursing* 15,40%).
-4. **Dropout Rate per Kelompok Usia & Distribusi Risiko Prediksi:** Perbandingan tingkat *dropout* berdasarkan kelompok usia (`Age_Group`) serta diagram kolom bertumpuk `Distribusi Risiko Prediksi per Status` yang memetakan hasil skor risiko model (`High Risk >=70%`, `Medium Risk 40-69%`, `Low Risk <40%`) pada tiap status mahasiswa termasuk 312 mahasiswa aktif (`Enrolled`) berisiko tinggi.
+4. **Dropout Rate per Kelompok Usia & Distribusi Risiko Prediksi:** Perbandingan tingkat *dropout* berdasarkan kelompok usia yang diurutkan secara logis (`17-20`, `21-25`, `26-35`, `>35`) serta *grouped bar chart* `Distribusi Risiko Prediksi per Status` yang memetakan hasil skor risiko model (`High Risk >=70%`, `Medium Risk 40-69%`, `Low Risk <40%`) pada tiap status mahasiswa termasuk 312 mahasiswa aktif (`Enrolled`) berisiko tinggi.
 
 - **Link Dashboard Looker Studio:** [Jaya Jaya Institut — Student Dropout & Performance Dashboard](https://datastudio.google.com/reporting/e0e3fada-0fd5-4b8f-97b8-4a2dd7c7f1e5/page/FQfFG)
 - **Screenshot Dashboard:** `imelda_cyntia-dashboard.png`
