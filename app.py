@@ -92,39 +92,7 @@ DATA_PATH = BASE_DIR / "data" / "data.csv"
 
 @st.cache_resource
 def load_model():
-    try:
-        return joblib.load(MODEL_PATH)
-    except Exception:
-        # Fallback: rebuild identical tuned pipeline if sklearn/python version differs on cloud
-        from sklearn.compose import ColumnTransformer
-        from sklearn.linear_model import LogisticRegression
-        from sklearn.pipeline import Pipeline
-        from sklearn.preprocessing import OneHotEncoder, StandardScaler
-
-        meta = load_metadata()
-        features = meta["selected_features"]
-        cat_cols = ["Course"]
-        num_cols = [c for c in features if c not in cat_cols]
-
-        df_raw = pd.read_csv(DATA_PATH, sep=";")
-        df_res = df_raw[df_raw["Status"] != "Enrolled"].copy()
-        y_res = (df_res["Status"] == "Dropout").astype(int)
-        X_res = df_res[features]
-
-        prep = ColumnTransformer(
-            [
-                ("num", StandardScaler(), num_cols),
-                ("cat", OneHotEncoder(handle_unknown="ignore", sparse_output=False), cat_cols),
-            ]
-        )
-        pipe = Pipeline(
-            [
-                ("preprocessor", prep),
-                ("classifier", LogisticRegression(C=0.5, class_weight="balanced", max_iter=2000, random_state=42)),
-            ]
-        )
-        pipe.fit(X_res, y_res)
-        return pipe
+    return joblib.load(MODEL_PATH)
 
 
 @st.cache_data
@@ -295,7 +263,7 @@ with st.sidebar:
     col_m4.metric("ROC-AUC", f"{METRICS['roc_auc']:.3f}")
 
     st.divider()
-    st.caption("Dibuat oleh **Imelda Cyntia** (`imeldacyntia`) • Dicoding Proyek Akhir Data Science")
+    st.caption("Dibuat oleh **Imelda Cyntia** (`imelda_cyntia`) • Dicoding Proyek Akhir Data Science")
 
 # ==============================================================================
 # HEADER BANNER
@@ -407,15 +375,32 @@ with tab1:
             use_container_width=True,
         )
 
+    GENDER_MAP = {
+        "Perempuan": 0,
+        "Laki-laki": 1,
+    }
+    TUITION_MAP = {
+        "Menunggak (Overdue)": 0,
+        "Lancar (Up to Date)": 1,
+    }
+    SCHOLARSHIP_MAP = {
+        "Non-Beasiswa": 0,
+        "Penerima Beasiswa": 1,
+    }
+    DEBTOR_MAP = {
+        "Tidak Memiliki Hutang": 0,
+        "Memiliki Hutang (Debtor)": 1,
+    }
+
     input_row = {
         "Course": COURSE_NAME_TO_CODE[course_name],
-        "Gender": 1 if gender_label == "Laki-laki" else 0,
+        "Gender": GENDER_MAP[gender_label],
         "Age_at_enrollment": int(age),
         "Admission_grade": float(adm_grade),
         "Previous_qualification_grade": float(prev_grade),
-        "Tuition_fees_up_to_date": 1 if "Lancar" in tuition_label else 0,
-        "Scholarship_holder": 1 if "Penerima" in scholarship_label else 0,
-        "Debtor": 1 if "Memiliki" in debtor_label else 0,
+        "Tuition_fees_up_to_date": TUITION_MAP[tuition_label],
+        "Scholarship_holder": SCHOLARSHIP_MAP[scholarship_label],
+        "Debtor": DEBTOR_MAP[debtor_label],
         "Curricular_units_1st_sem_enrolled": int(sem1_enr),
         "Curricular_units_1st_sem_evaluations": int(sem1_eval),
         "Curricular_units_1st_sem_approved": int(sem1_app),

@@ -1,6 +1,6 @@
 # Proyek Akhir: Menyelesaikan Permasalahan Institusi Pendidikan (Jaya Jaya Institut)
 
-**Author:** Imelda Cyntia (`imeldacyntia`)
+**Author:** Imelda Cyntia (`imelda_cyntia`)
 
 ## Business Understanding
 
@@ -72,7 +72,7 @@ pip install -r requirements.txt
 4. **Dropout Rate per Kelompok Usia & Distribusi Risiko Prediksi:** Perbandingan tingkat *dropout* berdasarkan kelompok usia (`Age_Group`) serta diagram kolom bertumpuk `Distribusi Risiko Prediksi per Status` yang memetakan hasil skor risiko model (`High Risk >=70%`, `Medium Risk 40-69%`, `Low Risk <40%`) pada tiap status mahasiswa termasuk 312 mahasiswa aktif (`Enrolled`) berisiko tinggi.
 
 - **Link Dashboard Looker Studio:** [Jaya Jaya Institut — Student Dropout & Performance Dashboard](https://datastudio.google.com/reporting/e0e3fada-0fd5-4b8f-97b8-4a2dd7c7f1e5/page/FQfFG)
-- **Screenshot Dashboard:** `imeldacyntia_dicoding-dashboard.png`
+- **Screenshot Dashboard:** `imelda_cyntia-dashboard.png`
 
 ## Menjalankan Sistem Machine Learning
 
