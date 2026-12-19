@@ -4,48 +4,72 @@
 
 ## Business Understanding
 
-**Jaya Jaya Institut** adalah sebuah institusi pendidikan tinggi yang berdiri sejak tahun 2000 dan telah mencetak banyak lulusan dengan reputasi sangat baik. Meskipun demikian, institusi ini menghadapi tantangan serius berupa tingginya jumlah mahasiswa yang tidak menyelesaikan pendidikannya (*dropout*). Berdasarkan data historis 4.424 mahasiswa, sebanyak **1.421 mahasiswa (32,1%)** mengalami *dropout*, sementara **2.209 mahasiswa (49,9%)** lulus (*graduate*) dan **794 mahasiswa (17,9%)** masih berstatus aktif (*enrolled*).
+**Jaya Jaya Institut** adalah sebuah institusi pendidikan perguruan tinggi yang telah berdiri sejak tahun 2000 dan berhasil mencetak banyak lulusan dengan reputasi yang sangat baik. Meskipun demikian, institusi ini menghadapi tantangan serius karena masih banyak mahasiswa yang tidak menyelesaikan pendidikannya hingga lulus atau mengalami *dropout*.
 
-Tingginya tingkat *dropout* berdampak langsung terhadap reputasi institusi, stabilitas pendapatan operasional, serta tingkat keberhasilan program akademik. Oleh karena itu, Jaya Jaya Institut membutuhkan pendekatan berbasis data untuk memahami faktor pemicu *dropout* sekaligus mendeteksi sedini mungkin mahasiswa yang berisiko agar dapat segera diberikan bimbingan khusus.
+Tingginya jumlah *dropout* menjadi permasalahan besar bagi institusi pendidikan karena berdampak langsung pada reputasi kampus, efektivitas proses pembelajaran, serta stabilitas operasional. Oleh karena itu, Jaya Jaya Institut ingin mendeteksi sedini mungkin mahasiswa yang berpotensi melakukan *dropout* agar dapat segera diberikan bimbingan khusus, sekaligus memiliki *dashboard* interaktif untuk memahami data dan memonitor performa mahasiswa secara berkelanjutan.
 
 ### Permasalahan Bisnis
-1. **Tingginya angka *dropout* (32,1%)**: Institusi perlu mengetahui faktor akademik, finansial, dan demografis apa saja yang paling kuat membedakan mahasiswa *dropout* dengan mahasiswa yang lulus.
-2. **Belum adanya sistem deteksi dini (*early warning system*)**: Manajemen dan penasihat akademik belum memiliki alat prediksi untuk mengidentifikasi mahasiswa aktif (`Enrolled`) yang berisiko tinggi *dropout* secara cepat dan objektif.
-3. **Keterbatasan visibilitas performa mahasiswa**: Belum tersedianya *business dashboard* interaktif yang merangkum performa akademik, status finansial, dan sebaran risiko *dropout* lintas program studi.
+1. **Tingginya potensi *dropout* mahasiswa:** Institusi perlu mengidentifikasi faktor-faktor utama (baik akademik, finansial, maupun demografis) yang paling berkaitan dengan keputusan mahasiswa untuk berhenti studi.
+2. **Belum adanya sistem deteksi dini (*early warning system*):** Pihak institusi belum memiliki alat bantu berbasis *machine learning* untuk memprediksi mahasiswa yang berpotensi *dropout* sejak awal sehingga program bimbingan khusus dapat diberikan tepat waktu.
+3. **Keterbatasan visibilitas performa mahasiswa:** Belum tersedianya *business dashboard* yang memudahkan manajemen dalam memantau kondisi akademik, status finansial, dan sebaran performa mahasiswa di seluruh program studi.
 
 ### Cakupan Proyek
-1. **Exploratory Data Analysis (EDA)** mendalam pada dataset *Students' Performance* (4.424 mahasiswa, 37 kolom) untuk mengungkap pola dan akar penyebab *dropout*.
-2. **Pembuatan *Business Dashboard*** menggunakan **Google Looker Studio** yang menampilkan KPI utama, faktor finansial, demografi, performa akademik semester 1 & 2, sebaran *dropout* per program studi, serta segmentasi risiko mahasiswa aktif.
-3. **Pengembangan Model *Machine Learning*** (perbandingan 4 algoritma dengan 5-Fold Stratified Cross-Validation & Hyperparameter Tuning) untuk memprediksi probabilitas risiko *dropout* mahasiswa.
-4. **Pengembangan & *Deployment* *Prototype* Aplikasi Web** menggunakan **Streamlit** yang di-*deploy* ke **Streamlit Community Cloud** sehingga dapat diakses secara *remote* oleh penasihat akademik.
-5. **Penyusunan *Conclusion* & Rekomendasi *Action Items*** yang terukur dan dapat langsung dieksekusi oleh manajemen Jaya Jaya Institut.
+1. **Exploratory Data Analysis (EDA)** untuk memahami karakteristik data serta menggali faktor-faktor pemicu utama *dropout* mahasiswa.
+2. **Pembuatan *Business Dashboard*** menggunakan **Google Looker Studio** untuk memvisualisasikan indikator kunci dan memonitor performa mahasiswa secara interaktif.
+3. **Pengembangan Model *Machine Learning*** melalui proses *data preparation*, pembandingan beberapa algoritma klasifikasi, *hyperparameter tuning*, dan evaluasi performa untuk memprediksi risiko *dropout*.
+4. **Pengembangan & *Deployment* *Prototype* Aplikasi Web** menggunakan **Streamlit** yang dihubungkan ke **Streamlit Community Cloud** agar dapat diakses secara *remote* oleh pengguna.
+5. **Penyusunan *Conclusion* & Rekomendasi *Action Items*** berbasis temuan data yang dapat langsung ditindaklanjuti oleh manajemen Jaya Jaya Institut.
 
 ### Persiapan
 
-**Sumber data:** [Students' Performance Dataset — Dicoding / UCI ML Repository](https://github.com/dicodingacademy/dicoding_dataset/blob/main/students_performance/README.md) (`data/data.csv`).
+**Sumber data:** [Students' Performance Dataset — Dicoding / UCI Machine Learning Repository](https://github.com/dicodingacademy/dicoding_dataset/blob/main/students_performance/README.md) (tersimpan pada `data/data.csv`).
+
+Dataset ini berasal dari institusi pendidikan tinggi dan memuat informasi mahasiswa yang terdaftar pada berbagai program sarjana (seperti *Agronomy*, *Design*, *Education*, *Nursing*, *Journalism*, *Management*, *Social Service*, dan *Informatics Engineering*). Secara ringkas:
+- **Ukuran data:** 4.424 baris (mahasiswa) dan 37 kolom (36 fitur dan 1 kolom target `Status` dengan tiga kategori: `Dropout`, `Enrolled`, dan `Graduate`).
+- **Fitur-fitur utama yang tersedia:**
+  - *Profil pendaftaran & demografi:* program studi (`Course`), jenis kelamin (`Gender`), usia saat mendaftar (`Age_at_enrollment`), status pernikahan (`Marital_status`), jalur pendaftaran (`Application_mode`), nilai ujian masuk (`Admission_grade`), serta kualifikasi & nilai pendidikan sebelumnya.
+  - *Kondisi finansial & sosial-ekonomi:* ketepatan pembayaran SPP (`Tuition_fees_up_to_date`), status tunggakan/hutang (`Debtor`), status penerima beasiswa (`Scholarship_holder`), serta indikator makroekonomi (`Unemployment_rate`, `Inflation_rate`, `GDP`).
+  - *Performa akademik semester 1 & 2:* jumlah mata kuliah yang diambil (`enrolled`), dievaluasi (`evaluations`), lulus (`approved`), dan rata-rata nilai (`grade`) pada semester 1 dan semester 2.
+- **Penggunaan dalam proyek:** Dataset ini digunakan pada `notebook.ipynb` untuk eksplorasi faktor penyebab *dropout*, melatih dan mengevaluasi model klasifikasi risiko *dropout* (`model/dropout_model.joblib`), serta menghasilkan dataset bersih berlabel terbaca (`data/students_dashboard_data.csv`) sebagai sumber data *dashboard* Looker Studio.
 
 **Setup environment:**
+
+- **Versi Python yang digunakan:** `Python 3.13.7` (direkomendasikan Python `3.10` – `3.13`).
+
+Ikuti langkah berikut pada terminal/PowerShell dari direktori root proyek (tempat berkas `app.py`, `notebook.ipynb`, dan `requirements.txt` berada):
+
 ```bash
-# 1. Buat dan aktifkan virtual environment (opsional namun disarankan)
+# 1. (Opsional) Clone repository jika belum mengunduh berkas proyek
+git clone https://github.com/imeldacyntia/jaya-jaya-institut-dropout-prediction.git
+cd jaya-jaya-institut-dropout-prediction
+
+# 2. Pastikan versi Python sesuai
+python --version
+
+# 3. Buat dan aktifkan virtual environment
 python -m venv venv
-# Windows (PowerShell):
+
+# Aktifkan virtual environment di Windows (PowerShell):
 .\venv\Scripts\Activate.ps1
-# macOS / Linux:
+
+# Aktifkan virtual environment di Windows (Command Prompt):
+venv\Scripts\activate.bat
+
+# Aktifkan virtual environment di macOS / Linux:
 source venv/bin/activate
 
-# 2. Install seluruh library yang dibutuhkan
+# 4. Install seluruh library yang dibutuhkan dari requirements.txt
 pip install -r requirements.txt
 ```
 
 ## Business Dashboard
 
-*Business dashboard* dibangun menggunakan **Google Looker Studio** dengan sumber data bersih `data/students_dashboard_data.csv` (hasil *preprocessing* dan *risk scoring* dari `notebook.ipynb`). Dashboard ini dirancang dengan prinsip desain yang bersih dan terfokus agar manajemen Jaya Jaya Institut dapat memantau performa siswa secara cepat melalui beberapa komponen utama:
+*Business dashboard* dibangun menggunakan **Google Looker Studio** dengan sumber data bersih `data/students_dashboard_data.csv` (hasil *preprocessing* dan *risk scoring* dari `notebook.ipynb`). Dashboard ini dilengkapi 3 filter interaktif (`Course_Name`, `Tuition_Status`, `Scholarship_Status`) serta beberapa visualisasi utama:
 
-1. **KPI Scorecards:** Total Mahasiswa (`4.424`), Total Dropout (`1.421`), Overall Dropout Rate (`32,1%`), Mahasiswa Aktif/Enrolled (`794`), dan Mahasiswa Aktif Berisiko Tinggi (`312`).
-2. **Faktor Finansial vs Dropout Rate:** Perbandingan tingkat *dropout* berdasarkan kelancaran pembayaran SPP (*Overdue* 86,6% vs *Up to Date* 24,7%), status hutang (*Debtor* 62,0% vs *Non-Debtor* 28,3%), dan status beasiswa (*Scholarship* 12,2% vs *Non-Scholarship* 38,7%).
-3. **Tingkat Dropout per Program Studi:** *Horizontal bar chart* yang mengurutkan program studi dari tingkat *dropout* tertinggi (*Biofuel Production Tech*, *Equinculture*, *Informatics Engineering*, *Management Evening*) hingga terendah (*Nursing*, *Social Service*).
-4. **Faktor Demografis & Performa Akademik:** Perbandingan *dropout* berdasarkan jenis kelamin, kelompok usia saat mendaftar, serta rata-rata nilai & jumlah mata kuliah lulus semester 1 dan 2.
-5. **Segmentasi Risiko Mahasiswa Aktif (`Enrolled`):** Pemetaan 794 mahasiswa aktif ke dalam kategori *High Risk* (≥70%), *Medium Risk* (40–69%), dan *Low Risk* (<40%) lengkap dengan *filter* interaktif (Program Studi, Status SPP, Status Beasiswa, dan Gender).
+1. **KPI Scorecards:** Total Mahasiswa (`4.424`), Total Dropout (`1.421`), Dropout Rate (`32,12%`), dan Rata-rata Nilai Semester 2 (`11`).
+2. **Distribusi Status & Faktor Finansial:** Diagram donat proporsi status mahasiswa (`Graduate` 49,9%, `Dropout` 32,1%, `Enrolled` 17,9%) serta dua diagram kolom bertumpuk 100% yang membandingkan status mahasiswa berdasarkan kelancaran pembayaran SPP (`Tuition_Status`: *Overdue* 86,6% *dropout* vs *Up to Date* 24,7%) dan status beasiswa (`Scholarship_Status`: *Scholarship Holder* 12,2% *dropout* vs *Non-Scholarship* 38,7%).
+3. **Dropout Rate per Program Studi:** Diagram batang horizontal yang mengurutkan seluruh program studi dari tingkat *dropout* tertinggi (*Biofuel Production Tech* 66,67%, *Equinculture* 55,32%, *Informatics Engineering* 54,12%, *Management Evening* 50,75%) hingga terendah (*Nursing* 15,40%).
+4. **Dropout Rate per Kelompok Usia & Distribusi Risiko Prediksi:** Perbandingan tingkat *dropout* berdasarkan kelompok usia (`Age_Group`) serta diagram kolom bertumpuk `Distribusi Risiko Prediksi per Status` yang memetakan hasil skor risiko model (`High Risk >=70%`, `Medium Risk 40-69%`, `Low Risk <40%`) pada tiap status mahasiswa termasuk 312 mahasiswa aktif (`Enrolled`) berisiko tinggi.
 
 - **Link Dashboard Looker Studio:** [Jaya Jaya Institut — Student Dropout & Performance Dashboard](https://datastudio.google.com/reporting/e0e3fada-0fd5-4b8f-97b8-4a2dd7c7f1e5/page/FQfFG)
 - **Screenshot Dashboard:** `imeldacyntia_dicoding-dashboard.png`
